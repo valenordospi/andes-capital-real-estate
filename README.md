@@ -20,4 +20,4 @@ Evaluación del desempeño comercial del sector inmobiliario para analizar venta
 
 ## 5. Evidencia concreta
 * **Notebook en este repositorio:** `S11 Estudiante_Proyecto_InmobiliarioGrupoAndes.ipynb`
-* **Archivo del proyecto en Google Drive:** https://drive.google.com/file/d/1ACmZhyjJUvwud4wjOZSm0fw3neBeb7oh/view?usp=sharing
+
