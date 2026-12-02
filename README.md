@@ -1,23 +1,24 @@
-# Estrategia Comercial de Andes Capital Real Estate
+# 🏢 Estrategia Comercial Inmobiliaria – Andes Capital Real Estate
 
+## 🎯 Objetivo
+Construir un modelo analítico y un tablero interactivo en **Power BI** para evaluar el desempeño comercial, la evolución temporal (YTD y YoY), los canales y segmentos de venta, y la recurrencia de clientes por cohortes en una operación inmobiliaria[cite: 4].
 
-## 1. De qué trata el proyecto
-Evaluación del desempeño comercial del sector inmobiliario para analizar ventas, propiedades, canales, segmentos de clientes, evolución temporal y recurrencia mediante cohortes, con el fin de apoyar decisiones estratégicas basadas en datos.
+## 🛠️ Herramientas y Metodología
+* **Power BI Desktop & Power Query:** validación de tipos de datos, fechas y claves, y carga de tablas de hechos y dimensiones[cite: 4].
+* **Modelado Dimensional (Esquema Estrella):** relación 1:* con filtro simple y activo desde `dim_clientes`, `dim_propiedades` y la tabla calendario `dim_fecha` hacia `hecho_ventas_propiedades`[cite: 4].
+* **DAX e Inteligencia de Tiempo:** tabla calendario dinámica (`CALENDAR` y `ADDCOLUMNS`), medidas de ingresos, cantidad de ventas, ticket promedio, comisiones, participación porcentual (`CALCULATE` / `ALL`), acumulados YTD, crecimiento YoY y columnas calculadas de cohortes[cite: 4].
 
-## 2. Mi contribución personal
-* Realicé la validación y limpieza inicial de datos y construí la tabla calendario dinámica (`dim_fecha`) utilizando `CALENDAR` y `ADDCOLUMNS`.
-* Estructuré el modelo de datos en esquema estrella conectando `hecho_ventas_propiedades` con las tablas dimensionales correspondientes.
-* Creé medidas base (Ingreso Total, Cantidad de Ventas, Ticket Promedio, Comisión Total), medidas de participación (%) con modificación de contexto de filtro, inteligencia de tiempo (YTD y YoY) y columnas para el análisis de cohortes.
-* Diseñé el reporte de 3 páginas (Overview Ejecutivo, Análisis Comercial y Análisis de Cohortes) y redacté el resumen ejecutivo con hallazgos y recomendaciones estratégicas.
+## 🔍 Análisis Realizado
+1. **Preparación y Calendario:** estandarización de campos y creación de `dim_fecha` (`Año`, `Mes`, `Mes Numero`, `Año-Mes`) a partir del rango mínimo y máximo de fechas de venta[cite: 4].
+2. **Modelo y Medidas DAX:** estructuración en esquema estrella y desarrollo de KPIs base, medidas de participación (%) y métricas de inteligencia de tiempo[cite: 4].
+3. **Reporte en 3 Vistas:** diseño de **Resumen Ejecutivo**, **Análisis Comercial** (con formato condicional y análisis por tipo de propiedad y canal) y **Análisis de Cohortes** (matriz de mes de cohorte vs. mes de venta)[cite: 4, 5, 6, 7].
 
-## 3. Habilidades y herramientas utilizadas
-* **Power BI y DAX:** `CALENDAR`, `ADDCOLUMNS`, `CALCULATE`, `ALL`, inteligencia de tiempo (YTD / YoY), formato condicional y tooltips dinámicos.
-* **Modelado de datos:** esquema estrella, relaciones 1:* y preparación de cohortes por mes de primera compra vs. mes de venta.
-* **Comunicación y análisis de negocio:** síntesis ejecutiva, métricas clave y recomendaciones comerciales.
+## 📈 Hallazgos Principales
+* **Desempeño por tipo de propiedad:** **Casa** encabeza los ingresos acumulados frente a *Comercial* y *Departamento*, mientras que *Comercial* registra el ticket promedio más alto ($1.79M)[cite: 4, 7].
+* **Peso por canal de venta:** El canal **Corredor** concentra la mayor proporción de las ventas (72.48%) frente al canal **Directo** (27.52%)[cite: 4, 7].
+* **Recurrencia en cohortes:** La actividad se concentra principalmente en el mes de adquisición inicial de cada cohorte, con baja recompra en los meses posteriores[cite: 4, 5].
 
-## 4. Resultado y entregables
-* **Dashboard ejecutivo en Power BI** estructurado en tres vistas y **resumen ejecutivo** con hallazgos clave, métricas y recomendaciones *(borrador en portafolio: pendiente subir capturas de las vistas al repositorio y aplicar mejoras sugeridas en revisión, como depurar duplicados únicamente por clave primaria en la tabla de hechos y completar dimensiones/participaciones)*.
-
-## 5. Evidencia concreta
-* **Notebook en este repositorio:** `S11 Estudiante_Proyecto_InmobiliarioGrupoAndes.ipynb`
-
+## 💡 Recomendaciones de Negocio
+1. **Balancear estrategia por producto:** Capitalizar el volumen acumulado de **Casa** y aprovechar el ticket elevado de **Comercial** con propuestas a medida[cite: 4, 7].
+2. **Optimizar canales y comisiones:** Evaluar incentivos y eficiencia de costos entre el canal **Corredor** y el canal **Directo** para cuidar el margen neto[cite: 4, 7].
+3. **Impulsar seguimiento posventa y referidos:** Activar campañas de fidelización y referidos tras el cierre inicial para mejorar la recurrencia observada en la matriz de cohortes[cite: 4, 5].
